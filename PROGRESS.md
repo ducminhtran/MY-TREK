@@ -208,6 +208,21 @@
 |Frontend|Chế độ thứ 3 "Dự chi" trong `PaymentsEditor`; `PlannedSection` (Thêm dự chi, sửa, nút "Đã chi" → mở form với số tiền thực tế, ngày = hôm nay, trả đủ); tổng hợp 3 ô + Tổng dự kiến + ngân sách còn lại ở Chi tiêu và Tổng quan; "Chi theo hạng mục" và "Sắp phải trả" không gồm dự chi|
 |Test|`03_planned_scenario.sql` PLAN-01 → PLAN-05; `payments.test.ts` cập nhật|
 
+## Địa điểm khác / dự phòng (29/11/2026 – quyết định 1a 2a 3b 4b)
+
+|Mã|Quyết định|
+|-|-|
+|1a|Gắn TÙY CHỌN với 1 hoạt động; hoạt động hiện "N địa điểm dự phòng" (bấm mở, có Chỉ đường). Xóa hoạt động → địa điểm giữ lại, bỏ gắn|
+|2a|Có hạng mục (dùng chung danh mục lịch trình) + bộ lọc theo hạng mục|
+|3b|Không hiện trên Bản đồ|
+|4b|Không có nút "Đưa vào lịch trình"|
+
+|Hạng mục|Ghi chú|
+|-|-|
+|DB|`005_alt_places.sql`: bảng `alt_places` (tên, hạng mục, địa chỉ, tọa độ, ghi chú, gắn hoạt động qua FK ghép cùng chuyến đi `ON DELETE SET NULL`), RLS như lịch trình|
+|Test SQL|`04_alt_places_scenario.sql` ALT-01 → ALT-07|
+|Frontend|Mục "Địa điểm khác" cuối tab Lịch trình (`AltPlacesSection`, `AltPlaceForm` – có Tìm tọa độ); `ItineraryItemCard` hiện danh sách dự phòng thu gọn|
+
 ## Đang chờ người dùng quyết
 
 |Việc|Trạng thái|

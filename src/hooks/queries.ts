@@ -17,6 +17,7 @@ export const queryKeys = {
   tripOverview: (tripId: string) => ['trip', tripId, 'overview'] as const,
   tripExpenseCount: (tripId: string) => ['trip', tripId, 'expense-count'] as const,
   tripItinerary: (tripId: string) => ['trip', tripId, 'itinerary'] as const,
+  tripAltPlaces: (tripId: string) => ['trip', tripId, 'alt-places'] as const,
   tripExpenses: (tripId: string) => ['trip', tripId, 'expenses'] as const,
   tripSettlements: (tripId: string) => ['trip', tripId, 'settlements'] as const,
   tripChecklist: (tripId: string) => ['trip', tripId, 'checklist'] as const,

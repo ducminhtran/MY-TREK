@@ -47,6 +47,12 @@ Cách ghi: điền **Đạt / Lỗi** vào cột Kết quả; nếu lỗi, ghi n
 | 3.3 | Bấm "Chỉ đường" | Mở Google Maps đúng địa điểm | |
 | 3.4 | Tab Bản đồ | Marker có số; bấm marker hiện popup | |
 | 3.5 | Lọc 1 ngày | Các điểm được nối bằng đường thẳng theo thứ tự giờ | |
+| 3.6 | Cuối tab Lịch trình → **Địa điểm khác** → Thêm "Thiền viện Trúc Lâm", hạng mục Tham quan, dự phòng cho 1 hoạt động, Tìm tọa độ | Hiện trong danh sách, có dòng "Dự phòng cho: … · Ngày N" | |
+| 3.7 | Trên hoạt động đã gắn | Có dòng "1 địa điểm dự phòng"; bấm mở ra, có nút Chỉ đường | |
+| 3.8 | Thêm 1 quán ăn không gắn hoạt động → bấm bộ lọc "Ăn uống" | Chỉ hiện quán ăn | |
+| 3.9 | Bấm Chỉ đường trên địa điểm khác | Mở Google Maps đúng địa điểm | |
+| 3.10 | Xóa hoạt động đã gắn | Địa điểm khác vẫn còn, mất dòng "Dự phòng cho" | |
+| 3.11 | Tab Bản đồ | **Không** hiện địa điểm khác | |
 
 ## 4. Chi tiêu và chia tiền
 
@@ -111,5 +117,5 @@ Cách ghi: điền **Đạt / Lỗi** vào cột Kết quả; nếu lỗi, ghi n
 |-|-|
 | Người thực hiện | |
 | Ngày | |
-| Số mục Đạt / Tổng | / 59 |
+| Số mục Đạt / Tổng | / 65 |
 | Lỗi cần sửa | |

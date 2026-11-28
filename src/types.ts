@@ -71,6 +71,23 @@ export type ItineraryItem = {
   created_at: string
 }
 
+/** Địa điểm khác (dự phòng) – không phải điểm chính của lịch trình */
+export type AltPlace = {
+  id: string
+  trip_id: string
+  /** Dự phòng cho hoạt động nào (tùy chọn) */
+  itinerary_item_id: string | null
+  name: string
+  category: ItineraryCategory
+  address: string | null
+  lat: number | null
+  lng: number | null
+  note: string | null
+  created_at: string
+}
+
+export type AltPlaceInput = Omit<AltPlace, 'id' | 'trip_id' | 'created_at'>
+
 /** Dữ liệu ghi vào bảng itinerary_items (ITI-02) */
 export type ItineraryInput = Omit<ItineraryItem, 'id' | 'trip_id' | 'sort_order' | 'created_at'>
 

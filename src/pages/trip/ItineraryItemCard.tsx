@@ -1,22 +1,27 @@
-import { Clock, MapPin, Navigation, Pencil, Trash2 } from 'lucide-react'
+import { useState } from 'react'
+import { ChevronRight, Clock, MapPin, Navigation, Pencil, Trash2 } from 'lucide-react'
+import { altPlaceDirections } from './AltPlacesSection'
 import { Badge, Button, buttonClass } from '../../components/ui'
 import { CATEGORY_LABELS } from '../../lib/constants'
 import { formatMoney } from '../../lib/format'
 import { directionsUrl, formatTimeRange } from '../../lib/itinerary'
-import type { ItineraryItem } from '../../types'
+import type { AltPlace, ItineraryItem } from '../../types'
 
 type Props = {
   item: ItineraryItem
   currency: string
   canEdit: boolean
+  /** Địa điểm khác gắn làm dự phòng cho hoạt động này (quyết định 1a) */
+  alternatives?: AltPlace[]
   onEdit: () => void
   onDelete: () => void
 }
 
 /** 1 hoạt động trong lịch trình */
-export function ItineraryItemCard({ item, currency, canEdit, onEdit, onDelete }: Props) {
+export function ItineraryItemCard({ item, currency, canEdit, alternatives = [], onEdit, onDelete }: Props) {
   const time = formatTimeRange(item.start_time, item.end_time)
   const directions = directionsUrl(item)
+  const [showAlt, setShowAlt] = useState(false)
 
   return (
     <div className="flex gap-3 rounded-lg border border-slate-200 bg-white p-3">
@@ -44,6 +49,38 @@ export function ItineraryItemCard({ item, currency, canEdit, onEdit, onDelete }:
           <p className="mt-1 text-sm text-slate-700">Dự kiến: {formatMoney(item.cost_estimate, currency)}</p>
         )}
         {item.note && <p className="mt-1 whitespace-pre-line text-sm text-slate-500">{item.note}</p>}
+
+        {alternatives.length > 0 && (
+          <div className="mt-2">
+            <button type="button" onClick={() => setShowAlt((v) => !v)} aria-expanded={showAlt}
+              className="flex min-h-9 items-center gap-1 text-sm font-medium text-slate-600 hover:text-brand-700">
+              <ChevronRight className={`size-4 transition-transform ${showAlt ? 'rotate-90' : ''}`} aria-hidden />
+              {alternatives.length} địa điểm dự phòng
+            </button>
+            {showAlt && (
+              <ul className="mt-1 space-y-1 border-l-2 border-slate-200 pl-3">
+                {alternatives.map((p) => {
+                  const url = altPlaceDirections(p)
+                  return (
+                    <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                      <span className="min-w-0">
+                        <span className="font-medium text-slate-800">{p.name}</span>
+                        {p.address && <span className="text-slate-500"> · {p.address}</span>}
+                      </span>
+                      {url && (
+                        <a href={url} target="_blank" rel="noopener noreferrer"
+                          className="inline-flex min-h-9 items-center gap-1 text-brand-700 hover:underline">
+                          <Navigation className="size-3.5" aria-hidden />
+                          Chỉ đường
+                        </a>
+                      )}
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+          </div>
+        )}
 
         <div className="mt-2 flex flex-wrap gap-1">
           {directions && (
